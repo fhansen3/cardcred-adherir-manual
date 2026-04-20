@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardCred - Adherir Cliente Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header h2 {
+            font-size: 1.2em;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .btn-copy {
+            background: #28a745;
+            padding: 8px 15px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .result-section {
+            background: #e8f5e8;
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .result-section h3 {
+            color: #155724;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .url-container {
+            margin: 15px 0;
+        }
+
+        .url-display {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .url-display input {
+            flex: 1;
+            background: #f8f9fa;
+            border: 1px solid #ced4da;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        .cards-section {
+            background: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .cards-section h3 {
+            color: #0066cc;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .card-number {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .card-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .card-status.active {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .card-status.inactive {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .card-field {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-field:last-child {
+            border-bottom: none;
+        }
+
+        .card-field label {
+            font-weight: 600;
+            color: #495057;
+            margin: 0;
+        }
+
+        .card-field span {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-section {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .error-section h3 {
+            color: #721c24;
+            margin-bottom: 15px;
+        }
+
+        .log-section {
+            background: #2d3748;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 0.9em;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .log-section h4 {
+            color: #68d391;
+            margin-bottom: 15px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+
+        .log-info { color: #68d391; }
+        .log-error { color: #f56565; }
+        .log-warning { color: #ed8936; }
+        .log-debug { color: #4fd1c7; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .url-display {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .card-field {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CardCred</h1>
+            <h2>Adherir Cliente Manual</h2>
+        </div>
+
+        <div class="content">
+            <!-- Formulario -->
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="cuil">CUIL:</label>
+                    <input type="text" id="cuil" maxlength="11" placeholder="Ej: 20123456789">
+                    <small>Ingrese 11 dígitos sin guiones</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre">NOMBRE:</label>
+                    <input type="text" id="nombre" placeholder="Ingrese nombre completo">
+                </div>
+
+                <div class="form-group" id="urlFormGroup" style="display: none;">
+                    <label for="urlDebitoForm" style="color: #28a745; font-weight: bold;">
+                        🔗 URL DE DÉBITO GENERADA:
+                    </label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="text" id="urlDebitoForm" readonly 
+                               style="background: #e8f5e8; border: 2px solid #28a745; color: #155724; font-weight: bold; font-family: monospace; font-size: 14px;">
+                        <button type="button" class="btn-copy" onclick="copiarURLForm()" style="margin: 0;">
+                            📋 Copiar
+                        </button>
+                    </div>
+                    <small style="color: #155724; margin-top: 5px;">
+                        ✅ URL lista - El cliente puede usar este enlace para completar la adhesión
+                    </small>
+                </div>
+
+                <!-- Sección de tarjetas en formulario -->
+                <div id="tarjetasFormSection" style="display: none; margin-top: 15px;">
+                    <div style="background: #e7f3ff; border: 2px solid #17a2b8; border-radius: 8px; padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <label style="color: #17a2b8; font-weight: bold; font-size: 1.1em; margin: 0;">
+                                🎴 TARJETAS DEL CLIENTE:
+                            </label>
+                            <button type="button" id="consultarTarjetasBtn" onclick="consultarTarjetasForm()" 
+                                    style="background: #17a2b8; color: white; border: none; padding: 8px 15px; border-radius: 5px; font-size: 14px; cursor: pointer;">
+                                🔍 Consultar Tarjetas
+                            </button>
+                        </div>
+                        
+                        <div id="tarjetasFormContainer">
+                            <p style="color: #666; text-align: center; margin: 20px 0;">
+                                Haga clic en "Consultar Tarjetas" para ver las tarjetas adheridas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="adherirBtn" onclick="adherirCliente()">
+                    Adherir Cliente
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p id="loadingText">Procesando...</p>
+            </div>
+
+            <!-- Resultado -->
+            <div id="resultSection" class="result-section">
+                <h3>✅ Cliente adherido exitosamente</h3>
+                
+                <div class="url-container" style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 20px; margin: 15px 0;">
+                    <label style="font-size: 1.2em; color: #856404; margin-bottom: 10px; display: block;">
+                        🔗 <strong>URL DE DÉBITO GENERADA:</strong>
+                    </label>
+                    <div class="url-display">
+                        <input type="text" id="urlDebito" readonly style="font-weight: bold; color: #0066cc; font-size: 14px; background: white;">
+                        <button class="btn-copy" onclick="copiarURL()">📋 Copiar</button>
+                    </div>
+                    <small style="color: #856404; margin-top: 10px; display: block;">
+                        ⬆️ Esta es la URL que debe usar el cliente para completar la adhesión
+                    </small>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn-secondary" onclick="consultarTarjetas()">
+                        🔍 Consultar Tarjetas
+                    </button>
+                    <button onclick="nuevoCliente()">
+                        🆕 Nuevo Cliente
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tarjetas -->
+            <div id="cardsSection" class="cards-section">
+                <h3 id="cardsTitle">🎴 Tarjetas del Cliente</h3>
+                <div id="cardsContainer"></div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button onclick="volverResultado()">
+                        ⬅️ Volver a Resultado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div id="errorSection" class="error-section">
+                <h3>❌ Error</h3>
+                <p id="errorMessage"></p>
+                <button onclick="ocultarError()">Intentar Nuevamente</button>
+            </div>
+
+            <!-- Log -->
+            <div class="log-section">
+                <h4>📋 Log de Ejecución</h4>
+                <div id="logContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuración de APIs
+        const API_CONFIG = {
+            TOKEN_URL: 'https://pcicardcred.com.ar/api_gettoken',
+            CLIENT_URL: 'https://pcicardcred.com.ar/api_alta_cliente',
+            CARDS_URL: 'https://pcicardcred.com.ar/api_gettarjetas',
+            CLIENT_ID: '547D5BF8-DE80-433C-8A8F-49FFCADB4AB6',
+            COD_EMPRESA: '185919'
+        };
+
+        // Variables globales
+        let currentToken = null;
+        let clienteCardcred = null;
+
+        // Sistema de logging
+        function log(level, message, data = null) {
+            const timestamp = new Date().toLocaleString();
+            const logEntry = `[${timestamp}] ${level.toUpperCase()}: ${message}`;
+            
+            // Log en consola del navegador
+            console.log(`${logEntry}`, data || '');
+            
+            // Log en pantalla
+            const logContainer = document.getElementById('logContainer');
+            const logDiv = document.createElement('div');
+            logDiv.className = `log-entry log-${level}`;
+            logDiv.textContent = logEntry;
+            if (data) {
+                logDiv.textContent += ` | Data: ${JSON.stringify(data)}`;
+            }
+            
+            logContainer.appendChild(logDiv);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        // Funciones de utilidad
+        function mostrarSeccion(seccionId) {
+            const secciones = ['resultSection', 'cardsSection', 'errorSection', 'loading'];
+            secciones.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+            
+            if (seccionId) {
+                document.getElementById(seccionId).style.display = 'block';
+            }
+        }
+
+        function mostrarLoading(texto = 'Procesando...') {
+            document.getElementById('loadingText').textContent = texto;
+            mostrarSeccion('loading');
+            document.getElementById('adherirBtn').disabled = true;
+        }
+
+        function ocultarLoading() {
+            mostrarSeccion(null);
+            document.getElementById('adherirBtn').disabled = false;
+        }
+
+        function mostrarError(mensaje) {
+            document.getElementById('errorMessage').textContent = mensaje;
+            mostrarSeccion('errorSection');
+            log('error', 'Error mostrado al usuario', { mensaje });
+        }
+
+        function ocultarError() {
+            mostrarSeccion(null);
+        }
+
+        // Validación de CUIL en tiempo real
+        document.getElementById('cuil').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^0-9]/g, '');
+            if (value.length > 11) {
+                value = value.substring(0, 11);
+            }
+            e.target.value = value;
+            log('debug', 'CUIL validado', { cuil: value });
+        });
+
+        // Función para obtener token
+        async function obtenerToken() {
+            log('info', '=== INICIANDO OBTENCIÓN DE TOKEN ===');
+            log('info', 'URL de token', { url: API_CONFIG.TOKEN_URL });
+            log('info', 'Client ID', { clientId: API_CONFIG.CLIENT_ID });
+
+            try {
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'clientid': API_CONFIG.CLIENT_ID
+                };
+                
+                log('debug', 'Headers preparados', headers);
+                log('info', 'Enviando request POST...');
+
+                const response = await fetch(API_CONFIG.TOKEN_URL, {
+                    method: 'GET',
+                    headers: headers,
+                    mode: 'cors'
+                });
+
+                log('info', 'Respuesta recibida', { 
+                    status: response.status, 
+                    statusText: response.statusText,
+                    headers: Object.fromEntries(response.headers.entries())
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    log('error', 'Error HTTP en obtener token', { 
+                        status: response.status, 
+                        error: errorText 
+                    });
+                    throw new Error(`Error HTTP ${response.status}: ${errorText}`);
+                }
+
+                const data = await response.json();
+                log('debug', 'Respuesta JSON parseada', data);
+
+                if (data.request && data.request.length > 0 && data.request[0].token) {
+                    const token = data.request[0].token;
+                    log('info', 'Token obtenido exitosamente', { tokenPrefix: token.substring(0, 10) + '...' });
+                    return token;
+                } else {
+                    log('error', 'Estructura de respuesta inválida', data);
+                    throw new Error('No se recibió un token válido del servidor');
+                }
+
+            } catch (error) {
+                log('error', 'Error en obtenerToken', { 
+                    error: error.message, 
+                    stack: error.stack 
+                });
+                throw error;
+            }
+        }
+
+        // Función para crear cliente
+        async function crearCliente(token, cuil, nombre) {
+            log('info', '=== INICIANDO CREACIÓN DE CLIENTE ===');
+            
+            try {
+                const idcliente = cuil.substring(2, 10);
+                log('info', 'Datos del cliente preparados', { 
+                    cuil, 
+                    nombre, 
+                    idcliente 
+                });
+
+                const clientData = {
+                    cod_empresa: API_CONFIG.COD_EMPRESA,
+                    cuil: cuil,
+                    idcliente: idcliente,
+                    nombre: nombre,
+                    ddn: "11",
+                    celular: "43489999",
+                    f_nac: "1978-04-28",
+                    sexo: "F"
+                };
+
+                log('debug', 'Datos completos del cliente', clientData);
+                log('info', 'URL de creación', { url: API_CONFIG.CLIENT_URL });
+
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'token': token
+                };
+
+                log('debug', 'Headers preparados', { ...headers, token: token.substring(0, 10) + '...' });
+                log('info', 'Enviando request POST para crear cliente...');
+
+                const response = await fetch(API_CONFIG.CLIENT_URL, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(clientData),
+                    mode: 'cors'
+                });
+
+                log('info', 'Respuesta recibida', { 
+                    status: response.status, 
+                    statusText: response.statusText 
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    log('error', 'Error HTTP en crear cliente', { 
+                        status: response.status, 
+                        error: errorText 
+                    });
+                    throw new Error(`Error HTTP ${response.status}: ${errorText}`);
+                }
+
+                const data = await response.json();
+                log('debug', 'Respuesta JSON parseada', data);
+
+                if (data.request && data.request.length > 0 && data.request[0].url_debito) {
+                    const result = data.request[0];
+                    log('info', 'Cliente creado exitosamente', {
+                        clienteCardcred: result.cliente_cardcred,
+                        urlDebito: result.url_debito
+                    });
+                    return result;
+                } else {
+                    log('error', 'Estructura de respuesta inválida para cliente', data);
+                    throw new Error('No se recibió una respuesta válida del servidor');
+                }
+
+            } catch (error) {
+                log('error', 'Error en crearCliente', { 
+                    error: error.message, 
+                    stack: error.stack 
+                });
+                throw error;
+            }
+        }
+
+        // Función para obtener tarjetas
+        async function obtenerTarjetas() {
+            log('info', '=== INICIANDO CONSULTA DE TARJETAS ===');
+
+            try {
+                if (!currentToken) {
+                    log('error', 'Token no disponible para consulta de tarjetas');
+                    throw new Error('No hay token disponible. Primero debe adherir un cliente.');
+                }
+
+                if (!clienteCardcred) {
+                    log('error', 'Cliente CardCred ID no disponible');
+                    throw new Error('No hay cliente CardCred disponible. Primero debe adherir un cliente.');
+                }
+
+                log('info', 'Datos disponibles para consulta', {
+                    token: currentToken.substring(0, 10) + '...',
+                    clienteCardcred
+                });
+
+                const requestData = {
+                    cod_empresa: API_CONFIG.COD_EMPRESA,
+                    idcliente_cardcred: clienteCardcred.toString()
+                };
+
+                log('debug', 'Datos de consulta preparados', requestData);
+                log('info', 'URL de consulta', { url: API_CONFIG.CARDS_URL });
+
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'token': currentToken
+                };
+
+                log('debug', 'Headers preparados', { ...headers, token: currentToken.substring(0, 10) + '...' });
+                log('info', 'Enviando request POST para consultar tarjetas...');
+
+                const response = await fetch(API_CONFIG.CARDS_URL, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(requestData),
+                    mode: 'cors'
+                });
+
+                log('info', 'Respuesta recibida', { 
+                    status: response.status, 
+                    statusText: response.statusText 
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    log('error', 'Error HTTP en consultar tarjetas', { 
+                        status: response.status, 
+                        error: errorText 
+                    });
+                    throw new Error(`Error HTTP ${response.status}: ${errorText}`);
+                }
+
+                const data = await response.json();
+                log('debug', 'Respuesta JSON parseada', data);
+
+                if (data.request && data.request.length > 0) {
+                    const tarjetas = data.request;
+                    log('info', 'Tarjetas obtenidas exitosamente', { 
+                        cantidad: tarjetas.length,
+                        tarjetas: tarjetas.map(t => ({ numero: t.NUMERO, banco: t.BANCO }))
+                    });
+                    return tarjetas;
+                } else {
+                    log('warning', 'No se encontraron tarjetas', data);
+                    throw new Error('No se encontraron tarjetas para este cliente');
+                }
+
+            } catch (error) {
+                log('error', 'Error en obtenerTarjetas', { 
+                    error: error.message, 
+                    stack: error.stack 
+                });
+                throw error;
+            }
+        }
+
+        // Función principal para adherir cliente
+        async function adherirCliente() {
+            const cuil = document.getElementById('cuil').value.trim();
+            const nombre = document.getElementById('nombre').value.trim();
+
+            log('info', '=== INICIANDO PROCESO DE ADHERIR CLIENTE ===');
+            log('info', 'Datos ingresados', { cuil, nombre });
+
+            // Validaciones
+            if (!cuil || !nombre) {
+                log('warning', 'Campos vacíos detectados');
+                alert('Por favor complete todos los campos');
+                return;
+            }
+
+            if (!/^[0-9]{11}$/.test(cuil)) {
+                log('warning', 'CUIL inválido', { cuil });
+                alert('El CUIL debe tener exactamente 11 dígitos');
+                return;
+            }
+
+            log('info', 'Validaciones pasadas correctamente');
+
+            try {
+                mostrarLoading('Obteniendo token...');
+                
+                // Paso 1: Obtener token
+                log('info', 'Paso 1: Obteniendo token');
+                currentToken = await obtenerToken();
+                log('info', 'Token guardado globalmente');
+
+                mostrarLoading('Creando cliente...');
+
+                // Paso 2: Crear cliente
+                log('info', 'Paso 2: Creando cliente');
+                const clientResult = await crearCliente(currentToken, cuil, nombre);
+                
+                // Guardar datos
+                clienteCardcred = clientResult.cliente_cardcred;
+                log('info', 'Cliente CardCred ID guardado', { clienteCardcred });
+
+                // Mostrar resultado en el formulario
+                document.getElementById('urlDebitoForm').value = clientResult.url_debito;
+                document.getElementById('urlFormGroup').style.display = 'block';
+                document.getElementById('tarjetasFormSection').style.display = 'block';
+                
+                // También llenar el campo de la sección de resultado
+                document.getElementById('urlDebito').value = clientResult.url_debito;
+                mostrarSeccion('resultSection');
+                
+                // Log especial para la URL
+                log('info', '🔗 URL DE DÉBITO GENERADA', { url: clientResult.url_debito });
+                log('info', '=== PROCESO COMPLETADO EXITOSAMENTE ===');
+
+            } catch (error) {
+                log('error', '=== ERROR EN PROCESO PRINCIPAL ===', { 
+                    error: error.message, 
+                    stack: error.stack 
+                });
+                mostrarError(error.message);
+            } finally {
+                ocultarLoading();
+            }
+        }
+
+        // Función para consultar tarjetas desde el formulario
+        async function consultarTarjetasForm() {
+            log('info', '=== INICIANDO CONSULTA DE TARJETAS (FORMULARIO) ===');
+
+            try {
+                // Cambiar el texto del botón
+                const btn = document.getElementById('consultarTarjetasBtn');
+                const originalText = btn.textContent;
+                btn.textContent = '⏳ Consultando...';
+                btn.disabled = true;
+                
+                const tarjetas = await obtenerTarjetas();
+                mostrarTarjetasEnFormulario(tarjetas);
+                
+                log('info', '=== CONSULTA DE TARJETAS COMPLETADA (FORMULARIO) ===');
+
+            } catch (error) {
+                log('error', '=== ERROR EN CONSULTA DE TARJETAS (FORMULARIO) ===', { 
+                    error: error.message, 
+                    stack: error.stack 
+                });
+                
+                // Mostrar error en el contenedor de tarjetas
+                const container = document.getElementById('tarjetasFormContainer');
+                container.innerHTML = `
+                    <div style="color: #dc3545; text-align: center; padding: 15px; background: #f8d7da; border-radius: 5px; margin: 10px 0;">
+                        <strong>❌ Error:</strong> ${error.message}
+                    </div>
+                `;
+            } finally {
+                // Restaurar botón
+                const btn = document.getElementById('consultarTarjetasBtn');
+                btn.textContent = '🔍 Consultar Tarjetas';
+                btn.disabled = false;
+            }
+        }
+
+        // Función para consultar tarjetas (sección resultado)
+        async function consultarTarjetas() {
+            log('info', '=== INICIANDO CONSULTA DE TARJETAS (UI) ===');
+
+            try {
+                mostrarLoading('Consultando tarjetas...');
+                
+                const tarjetas = await obtenerTarjetas();
+                mostrarTarjetas(tarjetas);
+                
+                log('info', '=== CONSULTA DE TARJETAS COMPLETADA ===');
+
+            } catch (error) {
+                log('error', '=== ERROR EN CONSULTA DE TARJETAS ===', { 
+                    error: error.message, 
+                    stack: error.stack 
+                });
+                mostrarError(error.message);
+            } finally {
+                ocultarLoading();
+            }
+        }
+
+        // Función para mostrar tarjetas en el formulario
+        function mostrarTarjetasEnFormulario(tarjetas) {
+            log('info', 'Mostrando tarjetas en formulario', { cantidad: tarjetas.length });
+            
+            const container = document.getElementById('tarjetasFormContainer');
+            container.innerHTML = '';
+
+            // Título con contador
+            const titulo = document.createElement('div');
+            titulo.style.cssText = 'text-align: center; font-weight: bold; color: #17a2b8; margin-bottom: 15px; font-size: 1.1em;';
+            titulo.textContent = `📊 Encontradas: ${tarjetas.length} tarjeta${tarjetas.length !== 1 ? 's' : ''}`;
+            container.appendChild(titulo);
+
+            tarjetas.forEach((tarjeta, index) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.style.cssText = `
+                    background: white; 
+                    border: 1px solid #17a2b8; 
+                    border-radius: 6px; 
+                    padding: 15px; 
+                    margin-bottom: 10px;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                `;
+                
+                const status = tarjeta.ACTIVA === 'SI' ? 'active' : 'inactive';
+                const statusText = tarjeta.ACTIVA === 'SI' ? 'ACTIVA' : 'INACTIVA';
+                const statusColor = tarjeta.ACTIVA === 'SI' ? '#28a745' : '#dc3545';
+                const tipo = tarjeta.TIPO === 'D' ? 'DÉBITO' : tarjeta.TIPO === 'C' ? 'CRÉDITO' : tarjeta.TIPO;
+
+                cardDiv.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #eee;">
+                        <span style="font-weight: bold; color: #333;">🎴 Tarjeta ${index + 1}</span>
+                        <span style="background: ${statusColor}; color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.8em; font-weight: bold;">
+                            ${statusText}
+                        </span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.9em;">
+                        <div><strong>NUMERO TD:</strong><br><code style="background: #f8f9fa; padding: 2px 4px; border-radius: 3px;">${tarjeta.NUMERO || 'N/A'}</code></div>
+                        <div><strong>VTO:</strong><br><code style="background: #f8f9fa; padding: 2px 4px; border-radius: 3px;">${tarjeta.VTO || 'N/A'}</code></div>
+                        <div><strong>BANCO:</strong><br><code style="background: #f8f9fa; padding: 2px 4px; border-radius: 3px; font-size: 0.8em;">${tarjeta.BANCO || 'N/A'}</code></div>
+                        <div><strong>EMISOR:</strong><br><code style="background: #f8f9fa; padding: 2px 4px; border-radius: 3px;">${tarjeta.EMISOR || 'N/A'}</code></div>
+                    </div>
+                    <div style="margin-top: 8px; text-align: center;">
+                        <span style="background: #17a2b8; color: white; padding: 4px 12px; border-radius: 15px; font-size: 0.85em; font-weight: bold;">
+                            ${tipo}
+                        </span>
+                    </div>
+                `;
+
+                container.appendChild(cardDiv);
+            });
+        }
+
+        // Función para mostrar tarjetas en sección separada
+        function mostrarTarjetas(tarjetas) {
+            log('info', 'Mostrando tarjetas en UI', { cantidad: tarjetas.length });
+            
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+
+            document.getElementById('cardsTitle').textContent = `🎴 Tarjetas encontradas: ${tarjetas.length}`;
+
+            tarjetas.forEach((tarjeta, index) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'card-item';
+                
+                const status = tarjeta.ACTIVA === 'SI' ? 'active' : 'inactive';
+                const statusText = tarjeta.ACTIVA === 'SI' ? 'ACTIVA' : 'INACTIVA';
+                const tipo = tarjeta.TIPO === 'D' ? 'DÉBITO' : tarjeta.TIPO === 'C' ? 'CRÉDITO' : tarjeta.TIPO;
+
+                cardDiv.innerHTML = `
+                    <div class="card-header">
+                        <span class="card-number">Tarjeta ${index + 1}</span>
+                        <span class="card-status ${status}">${statusText}</span>
+                    </div>
+                    <div class="card-field">
+                        <label>NUMERO TD:</label>
+                        <span>${tarjeta.NUMERO || 'N/A'}</span>
+                    </div>
+                    <div class="card-field">
+                        <label>VTO:</label>
+                        <span>${tarjeta.VTO || 'N/A'}</span>
+                    </div>
+                    <div class="card-field">
+                        <label>BANCO:</label>
+                        <span>${tarjeta.BANCO || 'N/A'}</span>
+                    </div>
+                    <div class="card-field">
+                        <label>EMISOR:</label>
+                        <span>${tarjeta.EMISOR || 'N/A'}</span>
+                    </div>
+                    <div class="card-field">
+                        <label>TIPO:</label>
+                        <span>${tipo}</span>
+                    </div>
+                `;
+
+                container.appendChild(cardDiv);
+            });
+
+            mostrarSeccion('cardsSection');
+        }
+
+        // Función para copiar URL desde el formulario
+        function copiarURLForm() {
+            const urlInput = document.getElementById('urlDebitoForm');
+            urlInput.select();
+            urlInput.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand('copy');
+                log('info', 'URL copiada al portapapeles (desde formulario)', { url: urlInput.value });
+                
+                // Feedback visual
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copiado';
+                btn.style.background = '#20c997';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#28a745';
+                }, 1500);
+                
+            } catch (error) {
+                log('error', 'Error al copiar URL desde formulario', { error: error.message });
+                alert('Error al copiar la URL. Cópiela manualmente.');
+            }
+        }
+
+        // Función para copiar URL desde la sección de resultado
+        function copiarURL() {
+            const urlInput = document.getElementById('urlDebito');
+            urlInput.select();
+            urlInput.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand('copy');
+                log('info', 'URL copiada al portapapeles (desde resultado)', { url: urlInput.value });
+                
+                // Feedback visual
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copiado';
+                btn.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 1500);
+                
+            } catch (error) {
+                log('error', 'Error al copiar URL', { error: error.message });
+                alert('Error al copiar la URL. Cópiela manualmente.');
+            }
+        }
+
+        // Funciones de navegación
+        function volverResultado() {
+            log('info', 'Volviendo a sección de resultado');
+            mostrarSeccion('resultSection');
+        }
+
+        function nuevoCliente() {
+            log('info', 'Iniciando nuevo cliente - limpiando datos');
+            
+            // Limpiar formulario
+            document.getElementById('cuil').value = '';
+            document.getElementById('nombre').value = '';
+            document.getElementById('urlDebitoForm').value = '';
+            document.getElementById('urlDebito').value = '';
+            
+            // Ocultar campos adicionales en formulario
+            document.getElementById('urlFormGroup').style.display = 'none';
+            document.getElementById('tarjetasFormSection').style.display = 'none';
+            
+            // Limpiar contenedor de tarjetas
+            document.getElementById('tarjetasFormContainer').innerHTML = `
+                <p style="color: #666; text-align: center; margin: 20px 0;">
+                    Haga clic en "Consultar Tarjetas" para ver las tarjetas adheridas
+                </p>
+            `;
+            
+            // Limpiar variables globales
+            currentToken = null;
+            clienteCardcred = null;
+            
+            // Ocultar todas las secciones
+            mostrarSeccion(null);
+            
+            log('info', 'Datos limpiados - listo para nuevo cliente');
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            log('info', '=== APLICACION CARDCRED INICIADA ===');
+            log('info', 'Configuración cargada', API_CONFIG);
+            log('info', 'Sistema de logging activo');
+            
+            // Focus en el primer campo
+            document.getElementById('cuil').focus();
+        });
+
+        // Manejo de Enter en los campos
+        document.getElementById('cuil').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('nombre').focus();
+            }
+        });
+
+        document.getElementById('nombre').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                adherirCliente();
+            }
+        });
+    </script>
+</body>
+</html>

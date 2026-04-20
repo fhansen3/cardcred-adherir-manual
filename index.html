@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardCred - Adherir Cliente Manual</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CardCred</h1>
+            <h2>Adherir Cliente Manual</h2>
+        </div>
+
+        <form id="clientForm" class="form-container">
+            <div class="form-group">
+                <label for="cuil">CUIL:</label>
+                <input type="text" id="cuil" name="cuil" required 
+                       placeholder="Ej: 20123456789" 
+                       pattern="[0-9]{11}" 
+                       maxlength="11">
+                <small>Ingrese 11 dígitos sin guiones</small>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre">NOMBRE:</label>
+                <input type="text" id="nombre" name="nombre" required 
+                       placeholder="Ingrese nombre completo">
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+                Adherir Cliente
+            </button>
+        </form>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Procesando...</p>
+        </div>
+
+        <div id="result" class="result hidden">
+            <h3>Cliente adherido exitosamente</h3>
+            <div class="url-container">
+                <label>URL de Débito:</label>
+                <div class="url-display">
+                    <input type="text" id="urlDebito" readonly>
+                    <button id="copyBtn" class="copy-btn" title="Copiar URL">
+                        📋
+                    </button>
+                </div>
+            </div>
+            <button id="consultarTarjetasBtn" class="consult-cards-btn">
+                Consultar Tarjetas
+            </button>
+            <button id="newClientBtn" class="new-client-btn">
+                Adherir Nuevo Cliente
+            </button>
+        </div>
+
+        <div id="cards" class="cards hidden">
+            <div id="cardsLoading" class="cards-loading hidden">
+                <div class="spinner"></div>
+                <p>Consultando tarjetas...</p>
+            </div>
+
+            <div id="cardsResult" class="cards-result hidden">
+                <h3>Tarjetas del Cliente</h3>
+                <div id="cardsContainer" class="cards-container">
+                    <!-- Las tarjetas se llenarán dinámicamente -->
+                </div>
+                <button id="backToResultBtn" class="back-btn">
+                    Volver a Resultado
+                </button>
+            </div>
+
+            <div id="cardsError" class="cards-error hidden">
+                <h3>Error consultando tarjetas</h3>
+                <p id="cardsErrorMessage"></p>
+                <button id="retryCardsBtn" class="retry-btn">
+                    Intentar Nuevamente
+                </button>
+                <button id="backToResultFromErrorBtn" class="back-btn">
+                    Volver a Resultado
+                </button>
+            </div>
+        </div>
+
+        <div id="error" class="error hidden">
+            <h3>Error</h3>
+            <p id="errorMessage"></p>
+            <button id="retryBtn" class="retry-btn">
+                Intentar Nuevamente
+            </button>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

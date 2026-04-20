@@ -1,0 +1,9 @@
+@echo off
+echo Iniciando CardCred - Adherir Cliente Manual...
+echo.
+echo Instalando dependencias (si es necesario)...
+call npm install
+echo.
+echo Ejecutando aplicacion...
+call npm start
+pause
